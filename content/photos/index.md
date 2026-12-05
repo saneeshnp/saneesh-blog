@@ -17,16 +17,6 @@ photos:
     location: "Thailand"
     alt: "Traffic moving along a city street beside an elevated railway"
     note: ""
-  - src: "photo-2026-2e9fc788f489.jpg"
-    year: 2026
-    location: "Thailand"
-    alt: "An airplane wing above clouds in the fading light"
-    note: ""
-  - src: "photo-2026-02bab91abb27.jpg"
-    year: 2026
-    location: "Chamundi Hills, Mysore"
-    alt: "An orange and purple sunset above a distant city"
-    note: ""
   - src: "photo-2026-2758a1876e80.jpg"
     year: 2026
     location: "Hometown, Kerala"
@@ -41,11 +31,6 @@ photos:
     year: 2025
     location: "Singapore"
     alt: "Gardens and conservatories beside the water beneath a cloudy sky"
-    note: ""
-  - src: "photo-2025-cff93536a148.jpg"
-    year: 2025
-    location: "Bangalore"
-    alt: "Clouds above apartment buildings and a green field"
     note: ""
   - src: "photo-2025-0b9d404ba1f5.jpg"
     year: 2025
