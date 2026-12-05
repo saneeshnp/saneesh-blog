@@ -41,8 +41,12 @@ orientation, adds saneesh.net at bottom right, and discards source metadata.
 Published names contain only year and an opaque identifier, never full dates.
 Originals stay local, unchanged and excluded from Git and Hugo publication.
 
-Hugo builds cropped 400px/800px-wide WebP previews. Full JPEGs load on click only.
-Previews crop to fill their portrait frames; the viewer shows the whole photo.
+Hugo builds uncropped WebP previews with a maximum 1200px long edge. The grid
+and viewer share the same URL so the browser can reuse the downloaded image.
+CSS crops the grid into portrait frames; the viewer shows the whole photo.
+Set `useHighRes: true` in `content/photos/index.md` to restore JPEG loading in
+the viewer. With the default `false`, JPEGs remain in the source bundle but
+are not published. The viewer image has no source until opened.
 The native dialog supports Escape, Tab, arrow keys, previous/next and close.
-Without JavaScript, thumbnail links open the processed JPEG directly.
+Without JavaScript, thumbnail links open the selected viewer image directly.
 No image preparation software is required on the deployment host.

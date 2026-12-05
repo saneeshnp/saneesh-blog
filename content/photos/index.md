@@ -6,6 +6,7 @@ description: A personal collection of places and moments.
 images: ["images/saneesh-og-home.png"]
 build:
   publishResources: false
+useHighRes: false
 photos:
   - src: "photo-2026-cc9e3423a53a.jpg"
     year: 2026

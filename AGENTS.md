@@ -120,8 +120,9 @@ Key files:
 
 - Web copies use a maximum 2400px long edge, no upscaling, sRGB, JPEG quality 0.9,
   corrected orientation, and a subtle `saneesh.net` watermark at bottom right.
-- Generate actual 400px/800px-wide cropped WebP previews with Hugo. Narrow sources
-  must not yield undersized previews that are enlarged to fill thumbnail frames.
+- Generate uncropped WebP previews with a maximum 1200px long edge using Hugo.
+  Grid tiles crop with CSS; the viewer reuses the same WebP by default.
+  Preserve the `useHighRes` setting to opt back into JPEG viewer images.
 - Thumbnails fill portrait frames; the viewer shows the entire photograph.
 - Keep the gallery newest-first by capture date through the explicit list order.
   Sorting by displayed year or hashed filename cannot establish exact chronology.
@@ -141,8 +142,9 @@ Key files:
   Run `node --check assets/js/photos.js` when changing the viewer script.
 - For image-processing changes, check dimensions, orientation, watermark placement,
   removal of capture dates/GPS, and that originals remain unchanged.
-- For publication changes, verify a clean build includes selected JPEGs and
-  thumbnails while excluding unlisted resources and local staging folders.
+- For publication changes, verify a clean build includes selected WebPs and
+  includes JPEGs only with `useHighRes: true`, while excluding unlisted resources
+  and local staging folders.
 - For viewer changes, check opening, rapid navigation, closing, focus restoration,
   and both themes. Confirm initial image sources reference only thumbnails and
   the viewer script is absent from other pages.

@@ -49,9 +49,9 @@
     };
     image.onerror = () => {
       if (activeImage !== image || !viewer.open) return;
-      status.textContent = 'Could not load this photo. Try the full-size link below.';
+      status.textContent = 'Could not load this photo. Try the image link below.';
     };
-    // Full-size files are requested only after opening or navigating the viewer.
+    // Reuse the grid WebP by default; the template can opt into a high-resolution JPEG.
     image.src = link.href;
   }
 
