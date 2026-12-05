@@ -941,27 +941,39 @@ button#theme-toggle {
 /* A fine divider anchors the gallery introduction in the lighter palette. */
 [data-theme="light"] .photo-gallery .post-header,
 :root:not([data-theme="dark"]) .photo-gallery .post-header { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
-/* Native dialog supplies focus trapping and Escape support without a viewer dependency. */
-.photo-viewer { width: min(1100px, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--theme); color: var(--primary); margin: auto; overflow-y: auto; }
-.photo-viewer::backdrop { background: var(--primary); opacity: .8; }
-.photo-viewer-toolbar, .photo-viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-family: 'Inter', sans-serif; font-size: .8rem; }
-/* Keep viewer controls comfortable to tap even with the compact mobile font. */
-.photo-viewer button { min-width: 44px; min-height: 44px; color: var(--primary); background: var(--entry); border: 1px solid var(--border); border-radius: 4px; padding: .55rem .75rem; cursor: pointer; }
-.photo-open { display: inline-flex; align-items: center; min-height: 44px; }
-.photo-viewer :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.photo-counter { color: var(--secondary); }
-.photo-viewer-figure { margin: .75rem 0; }
-/* A stable stage prevents controls jumping as portrait and landscape images load. */
-.photo-stage { height: min(65dvh, 760px); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; background: var(--entry); }
-.photo-full { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; margin: 0; }
-.photo-status { padding: 1rem; text-align: center; color: var(--secondary); }
-.photo-note { margin: .5rem 0; white-space: pre-line; }
-/* Preserve the hidden attribute against theme styles and keep small screens comfortable. */
+/* A dedicated dark canvas keeps the photo viewer consistent in both site themes. */
+.photo-viewer { --viewer-bg: #101114; --viewer-fg: #f1f3f4; color-scheme: dark; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--viewer-bg); color: var(--viewer-fg); overflow: hidden; }
+.photo-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.photo-viewer::backdrop { background: var(--viewer-bg); }
+.photo-viewer-toolbar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: env(safe-area-inset-top, 0px) max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
+.photo-viewer-figure { min-height: 0; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+/* Reserve side gutters on desktop; mobile arrows overlay the image without shrinking it. */
+.photo-stage { position: relative; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 0 80px; }
+.photo-full { grid-area: 1 / 1; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; margin: 0; }
+.photo-viewer button { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; color: var(--viewer-fg); background: transparent; cursor: pointer; }
+.photo-viewer button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.photo-viewer button:hover { background: #ffffff14; }
+.photo-viewer :focus-visible { outline: 2px solid var(--viewer-fg); outline-offset: -3px; background: #ffffff14; }
+.photo-previous, .photo-next { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); }
+.photo-previous { left: max(20px, env(safe-area-inset-left, 0px)); }
+.photo-next { right: max(20px, env(safe-area-inset-right, 0px)); }
+.photo-counter { padding: 0 12px; color: #bdc1c6; font-family: 'Inter', sans-serif; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.photo-status { grid-area: 1 / 1; max-width: 32rem; padding: 1rem; text-align: center; color: #bdc1c6; }
+.photo-caption { min-height: 56px; max-height: 25dvh; overflow-y: auto; padding: 16px 24px max(16px, env(safe-area-inset-bottom, 0px)); overflow-wrap: anywhere; }
+.photo-viewer-meta { justify-content: center; margin-top: 0; color: #bdc1c6; }
+.photo-note { margin: .4rem 0 0; white-space: pre-line; font-size: .85rem; text-align: center; color: #e8eaed; }
 .photo-viewer [hidden] { display: none; }
-@media (max-width: 700px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) {
-  .photo-grid { grid-template-columns: 1fr; }
-  .photo-viewer { padding: .75rem; width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); }
-  .photo-viewer-controls { font-size: .7rem; gap: .4rem; }
-  .photo-viewer button { padding: .55rem; }
+@media (max-width: 700px) {
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-viewer-toolbar { min-height: 56px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .photo-stage { padding: 0; }
+  .photo-previous { left: max(8px, env(safe-area-inset-left, 0px)); }
+  .photo-next { right: max(8px, env(safe-area-inset-right, 0px)); }
+  .photo-viewer .photo-previous, .photo-viewer .photo-next { background: rgb(16 17 20 / .6); }
+  .photo-viewer .photo-previous:hover, .photo-viewer .photo-next:hover { background: rgb(16 17 20 / .85); }
+}
+@media (max-width: 480px) { .photo-grid { grid-template-columns: 1fr; } }
+@media (max-height: 480px) {
+  .photo-viewer-toolbar { min-height: 48px; }
+  .photo-caption { min-height: 40px; padding-top: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
 }

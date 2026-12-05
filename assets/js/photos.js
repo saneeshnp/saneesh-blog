@@ -41,7 +41,6 @@
     note.textContent = link.dataset.note || '';
     note.hidden = !note.textContent;
     viewer.querySelector('.photo-counter').textContent = `${current + 1} / ${links.length}`;
-    viewer.querySelector('.photo-open').href = link.href;
     image.onload = () => {
       if (activeImage !== image || !viewer.open) return;
       image.hidden = false;
@@ -49,7 +48,7 @@
     };
     image.onerror = () => {
       if (activeImage !== image || !viewer.open) return;
-      status.textContent = 'Could not load this photo. Try the image link below.';
+      status.textContent = 'Could not load this photo. Use the arrows to try another photo, or close and reopen to retry.';
     };
     // Reuse the grid WebP by default; the template can opt into a high-resolution JPEG.
     image.src = link.href;

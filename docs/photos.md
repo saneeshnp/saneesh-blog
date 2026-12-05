@@ -47,6 +47,10 @@ CSS crops the grid into portrait frames; the viewer shows the whole photo.
 Set `useHighRes: true` in `content/photos/index.md` to restore JPEG loading in
 the viewer. With the default `false`, JPEGs remain in the source bundle but
 are not published. The viewer image has no source until opened.
-The native dialog supports Escape, Tab, arrow keys, previous/next and close.
+The full-screen native dialog uses the same dark canvas in both site themes.
+A top bar aligns the close icon and counter; side arrows sit in desktop gutters
+and overlay the image on phones. Captions appear below without badges. Controls
+retain 48px touch targets, keyboard focus indicators, Escape, Tab, and arrow-key
+navigation.
 Without JavaScript, thumbnail links open the selected viewer image directly.
 No image preparation software is required on the deployment host.
