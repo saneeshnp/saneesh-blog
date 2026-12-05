@@ -8,6 +8,16 @@ build:
   publishResources: false
 useHighRes: false
 photos:
+  - src: "photo-2026-b6fd47d75ddb.jpg"
+    year: 2026
+    location: "Hometown, Kerala"
+    alt: "A person standing on a beach beneath golden clouds reflected in wet sand"
+    note: ""
+  - src: "photo-2026-79517e243acd.jpg"
+    year: 2026
+    location: "Los Angeles, USA"
+    alt: "The sun above a marina with boats and silhouetted palm trees"
+    note: ""
   - src: "photo-2026-cc9e3423a53a.jpg"
     year: 2026
     location: "Hong Kong"
@@ -57,6 +67,26 @@ photos:
     year: 2025
     location: "Hometown, Kerala"
     alt: "A palm-lined river beneath a pink evening sky"
+    note: ""
+  - src: "photo-2025-0f0c0c846c3b.jpg"
+    year: 2025
+    location: "Florida, USA"
+    alt: "Empty railway platforms and tracks beneath concrete beams"
+    note: ""
+  - src: "photo-2025-fcdf7ebfdb54.jpg"
+    year: 2025
+    location: "Florida, USA"
+    alt: "A blue motorcycle parked beside a sunny street lined with palms and buildings"
+    note: ""
+  - src: "photo-2024-7fce81681b8e.jpg"
+    year: 2024
+    location: "Miami, USA"
+    alt: "A green waterfront park with a Ferris wheel and tall buildings beyond"
+    note: ""
+  - src: "photo-2024-fdc1b2703c1c.jpg"
+    year: 2024
+    location: "Miami, USA"
+    alt: "A calm waterway lined with palms and buildings beneath white clouds"
     note: ""
   - src: "photo-2023-e94549dd4531.jpg"
     year: 2023
