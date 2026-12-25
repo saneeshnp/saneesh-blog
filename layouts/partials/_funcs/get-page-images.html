@@ -1,0 +1,7 @@
+{{- $images := slice -}}
+{{- if .IsHome -}}
+  {{- with site.Params.homeImage -}}
+    {{- $images = slice (dict "Permalink" (absURL .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $images -}}

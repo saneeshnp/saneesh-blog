@@ -53,8 +53,7 @@ params:
   mainSections:
     - posts
 
-  images:
-    - images/saneesh-og-home.png
+  homeImage: images/saneesh-og-home.png
 
   comments: true
   defaultTheme: light  # Always light on first visit; toggle choice is remembered after that

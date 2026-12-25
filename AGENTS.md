@@ -67,6 +67,18 @@
   and a monospace stack for code. Verify source before carrying forward styling
   assumptions: the older `CLAUDE.md` describes Lora, which is no longer loaded.
 
+## Social preview images
+
+- Only the homepage should emit `og:image` and `twitter:image`. Set the image
+  in `hugo.yaml` under `params.homeImage`. Leave global `params.images` unset.
+- Open Graph uses `layouts/partials/_funcs/get-page-images.html`, which checks
+  `.IsHome`. Twitter cards and structured data use
+  `layouts/partials/templates/_funcs/get-page-images.html`, which delegates to
+  the same helper. PaperMod's `cover.image` bypasses both helpers.
+- After preview or theme changes, check a fresh production build. Verify both
+  tags point to the configured image on the homepage and neither appears on
+  any other HTML page, including Photos.
+
 ## Blog content conventions
 
 - Use kebab-case filenames under `content/posts/` and start new posts as drafts.
@@ -106,9 +118,10 @@ Key files:
 - Publish only capture years. Do not put full capture dates, times, GPS data, or
   original filenames into public filenames, image metadata, or front matter.
   Dates in local source filenames may be used to establish chronological order.
-- Keep `build.publishResources: false` and an explicit sharing image in the
-  gallery front matter. Hugo otherwise publishes unlisted bundle resources, and
-  theme featured-image discovery can also publish an unintended image.
+- Keep `build.publishResources: false` to prevent automatic publication of
+  unlisted gallery resources. Retain the explicit `images` entry as a safeguard
+  against featured-image discovery if the theme defaults are restored.
+  The homepage-only helpers ignore this entry on Photos.
 - Files committed to this public repository are public even if Hugo does not
   publish them. Keep unselected images outside the content tree.
 - Locations and notes are optional, deliberately public fields in `index.md`.
