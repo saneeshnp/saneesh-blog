@@ -1,7 +1,7 @@
 ---
 title: "You have more time, but are you living more?"
 date: 2026-12-29
-draft: true
+draft: false
 tags: ["Philosophy"]
 description: "Just because you have more time today doesn’t mean your life is easier and more fulfilling."
 ---
